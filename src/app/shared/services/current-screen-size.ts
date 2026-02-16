@@ -1,7 +1,10 @@
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { signal, effect, untracked, inject } from '@angular/core';
+import { signal, effect, untracked, inject, computed, Inject, Injectable } from '@angular/core';
 import { ScreenSize } from '../models/screen-size';
 
+@Injectable({
+  providedIn: 'root',
+})
 export class CurrentScreenSizeService {
   private readonly displayNameMap = new Map([
     [Breakpoints.XSmall, ScreenSize.XSmall],
@@ -13,6 +16,9 @@ export class CurrentScreenSizeService {
 
   private readonly _currentScreenSize = signal<ScreenSize>(ScreenSize.XSmall);
   readonly currentScreenSize = this._currentScreenSize.asReadonly();
+  readonly isSmallScreen = computed(() => {
+    return this.currentScreenSize() <= ScreenSize.Small;
+  });
 
   constructor() {
     const breakpointObserver = inject(BreakpointObserver);

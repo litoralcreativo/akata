@@ -21,17 +21,11 @@ import { ShellSidenavComponent } from './shell-sidenav';
     MatSidenavModule,
     MatButtonModule,
     MatIconModule,
-    MatToolbar,
     NgTemplateOutlet,
   ],
-  providers: [CurrentScreenSizeService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (!isSmallScreen()) {
-      <ng-container
-        *ngTemplateOutlet="hubHeader; context: { isSmallScreen: isSmallScreen() }"
-      ></ng-container>
-    }
+    <ng-container *ngTemplateOutlet="hubHeader"></ng-container>
     <mat-drawer-container autosize role="main">
       <mat-drawer
         #drawer
@@ -47,9 +41,9 @@ import { ShellSidenavComponent } from './shell-sidenav';
         ></hub-shell-sidenav>
       </mat-drawer>
       <mat-drawer-content>
-        @if (isSmallScreen()) {
+        <!-- @if (isSmallScreen()) {
           <ng-container *ngTemplateOutlet="hubHeader"></ng-container>
-        }
+        } -->
         <hub-shell-content><ng-content select="[shell-content]"></ng-content></hub-shell-content>
         @if (isSmallScreen()) {
           <ng-container *ngTemplateOutlet="hubFooter"></ng-container>
@@ -60,7 +54,7 @@ import { ShellSidenavComponent } from './shell-sidenav';
       <ng-container *ngTemplateOutlet="hubFooter"></ng-container>
     }
 
-    <ng-template #hubHeader let-isSmallScreen="isSmallScreen">
+    <ng-template #hubHeader>
       <hub-shell-header>
         <ng-content select="[shell-header-left-elements]" header-left-elements>
           <button
@@ -125,6 +119,6 @@ export class ShellComponent {
   ScreenSize = ScreenSize;
   private readonly screenSizeService = inject(CurrentScreenSizeService);
   readonly isSmallScreen = computed(() => {
-    return this.screenSizeService.currentScreenSize() <= ScreenSize.Small;
+    return this.screenSizeService.isSmallScreen();
   });
 }

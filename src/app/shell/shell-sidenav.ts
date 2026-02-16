@@ -18,7 +18,7 @@ import { MatBadgeModule } from '@angular/material/badge';
   ],
   template: `<ng-container shell-sidenav>
     <mat-nav-list>
-      @if (isSmallScreen()) {
+      <!-- @if (isSmallScreen()) {
         <mat-toolbar class="mat-drawer-toolbar">
           <button
             matIconButton
@@ -29,7 +29,7 @@ import { MatBadgeModule } from '@angular/material/badge';
             <mat-icon>close</mat-icon>
           </button>
         </mat-toolbar>
-      }
+      } -->
       @for (link of topFragments; track link) {
         <a
           mat-list-item
