@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
 import { CurrentScreenSizeService } from '../shared/services/current-screen-size';
 import { NgTemplateOutlet } from '@angular/common';
+import { ShellSidenavComponent } from './shell-sidenav';
 
 @Component({
   selector: 'hub-shell',
@@ -16,6 +17,7 @@ import { NgTemplateOutlet } from '@angular/common';
     ShellHeaderComponent,
     ShellFooterComponent,
     ShellContentComponent,
+    ShellSidenavComponent,
     MatSidenavModule,
     MatButtonModule,
     MatIconModule,
@@ -36,19 +38,13 @@ import { NgTemplateOutlet } from '@angular/common';
         [class.is-small-screen]="isSmallScreen()"
         aria-label="Side menu"
         [mode]="isSmallScreen() ? 'over' : 'side'"
+        opened
       >
-        @if (isSmallScreen()) {
-          <mat-toolbar class="mat-drawer-toolbar">
-            <button
-              matIconButton
-              header-left-elements
-              (click)="drawer.toggle()"
-              aria-label="Cerrar menú"
-            >
-              <mat-icon>close</mat-icon>
-            </button>
-          </mat-toolbar>
-        }
+        <hub-shell-sidenav
+          [isSmallScreen]="isSmallScreen()"
+          (close)="isSmallScreen() ? drawer.close() : null"
+          ><ng-content select="[shell-sidenav]"></ng-content
+        ></hub-shell-sidenav>
       </mat-drawer>
       <mat-drawer-content>
         @if (isSmallScreen()) {
@@ -98,13 +94,14 @@ import { NgTemplateOutlet } from '@angular/common';
         mat-drawer {
           width: 300px;
           border-radius: 0;
-          padding: 1rem;
+          padding: 0 1rem;
+          border-right: 1px solid var(--mat-sys-surface-container);
 
           .mat-drawer-inner-container {
-            border-radius: var(--mat-sys-corner-large);
-            background: var(--mat-sys-surface-container);
+            // border-radius: var(--mat-sys-corner-large);
+            // background: var(--mat-sys-surface-container);
+            // box-shadow: var(--mat-sys-level2);
           }
-
           &.is-small-screen {
             width: 100%;
           }
