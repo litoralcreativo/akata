@@ -7,6 +7,9 @@ import { Component, OnInit } from '@angular/core';
     :host {
       flex-grow: 1;
       padding: 0 1rem;
+      main {
+        display: contents;
+      }
     }
   `,
 })

@@ -8,8 +8,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
 import { CurrentScreenSizeService } from '../shared/services/current-screen-size';
-import { NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { ShellSidenavComponent } from './shell-sidenav';
+import { AuthenticationService } from '../auth/providers';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'hub-shell',
@@ -22,6 +24,7 @@ import { ShellSidenavComponent } from './shell-sidenav';
     MatButtonModule,
     MatIconModule,
     NgTemplateOutlet,
+    AsyncPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -32,7 +35,7 @@ import { ShellSidenavComponent } from './shell-sidenav';
         [class.is-small-screen]="isSmallScreen()"
         aria-label="Side menu"
         [mode]="isSmallScreen() ? 'over' : 'side'"
-        opened
+        [opened]="isAuthenticated() | async"
       >
         <hub-shell-sidenav
           [isSmallScreen]="isSmallScreen()"
@@ -41,9 +44,6 @@ import { ShellSidenavComponent } from './shell-sidenav';
         ></hub-shell-sidenav>
       </mat-drawer>
       <mat-drawer-content>
-        <!-- @if (isSmallScreen()) {
-          <ng-container *ngTemplateOutlet="hubHeader"></ng-container>
-        } -->
         <hub-shell-content><ng-content select="[shell-content]"></ng-content></hub-shell-content>
         @if (isSmallScreen()) {
           <ng-container *ngTemplateOutlet="hubFooter"></ng-container>
@@ -57,14 +57,16 @@ import { ShellSidenavComponent } from './shell-sidenav';
     <ng-template #hubHeader>
       <hub-shell-header>
         <ng-content select="[shell-header-left-elements]" header-left-elements>
-          <button
-            matIconButton
-            header-left-elements
-            (click)="drawer.toggle()"
-            aria-label="Abrir menú"
-          >
-            <mat-icon>menu</mat-icon>
-          </button>
+          @if (isAuthenticated() | async) {
+            <button
+              matIconButton
+              header-left-elements
+              (click)="drawer.toggle()"
+              aria-label="Abrir menú"
+            >
+              <mat-icon>menu</mat-icon>
+            </button>
+          }
         </ng-content>
         <ng-content select="[shell-header-center-elements]" header-center-elements>
           <span>My App</span>
@@ -118,7 +120,13 @@ import { ShellSidenavComponent } from './shell-sidenav';
 export class ShellComponent {
   ScreenSize = ScreenSize;
   private readonly screenSizeService = inject(CurrentScreenSizeService);
+  private readonly auth = inject(AuthenticationService);
+
   readonly isSmallScreen = computed(() => {
     return this.screenSizeService.isSmallScreen();
+  });
+
+  readonly isAuthenticated = computed(() => {
+    return this.auth.isAuthenticated();
   });
 }

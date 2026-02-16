@@ -25,7 +25,10 @@ export class AuthenticationMockService implements IAuthenticationService {
   private readonly _auth = signal<IAuthentication | null>(MOCK_AUTH);
   readonly auth = this._auth.asReadonly();
 
-  login(username: string, password: string): Promise<void> {
+  login(email: string, password: string): Promise<void> {
+    if (email !== MOCK_AUTH.user.email || password !== 'password') {
+      return Promise.reject(new Error('Invalid credentials'));
+    }
     this._auth.set(MOCK_AUTH);
     return Promise.resolve();
   }

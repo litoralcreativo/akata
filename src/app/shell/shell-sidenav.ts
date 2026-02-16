@@ -18,18 +18,6 @@ import { MatBadgeModule } from '@angular/material/badge';
   ],
   template: `<ng-container shell-sidenav>
     <mat-nav-list>
-      <!-- @if (isSmallScreen()) {
-        <mat-toolbar class="mat-drawer-toolbar">
-          <button
-            matIconButton
-            header-left-elements
-            (click)="onCloseClick()"
-            aria-label="Cerrar menú"
-          >
-            <mat-icon>close</mat-icon>
-          </button>
-        </mat-toolbar>
-      } -->
       @for (link of topFragments; track link) {
         <a
           mat-list-item
@@ -37,7 +25,9 @@ import { MatBadgeModule } from '@angular/material/badge';
           href="#{{ link.name }}"
           (click)="$event.preventDefault(); onNavLinkClick(link.name)"
         >
-          <mat-icon matListItemIcon matBadge="{{ link.badage }}">{{ link.icon }}</mat-icon>
+          <mat-icon matListItemIcon matBadge="{{ link.badage }}" [ariaHidden]="false">{{
+            link.icon
+          }}</mat-icon>
           <span matListItemTitle>{{ link.name | titlecase }}</span>
         </a>
       }
@@ -51,7 +41,9 @@ import { MatBadgeModule } from '@angular/material/badge';
           href="#{{ link.name }}"
           (click)="$event.preventDefault(); onNavLinkClick(link.name)"
         >
-          <mat-icon matListItemIcon matBadge="{{ link.badage }}">{{ link.icon }}</mat-icon>
+          <mat-icon matListItemIcon matBadge="{{ link.badage }}" [ariaHidden]="false">{{
+            link.icon
+          }}</mat-icon>
           <span matListItemTitle>{{ link.name | titlecase }}</span>
         </a>
       }
